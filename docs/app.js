@@ -34,7 +34,7 @@
     } catch (err) {
       console.warn(err);
       $("login-error").hidden = false;
-      $("login-btn").disabled = false; $("login-btn").textContent = "Let me in";
+      $("login-btn").disabled = false; $("login-btn").textContent = "Slepp mæ inn";
     }
   });
 

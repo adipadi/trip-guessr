@@ -51,7 +51,7 @@ table { width: 100%; border-collapse: collapse; margin-bottom: 16px; text-align:
 td { padding: 6px 4px; border-top: 1px solid #eee; }
 td.num { text-align: right; font-weight: 700; }
 .bar { position: relative; }
-.pass-mark { position: absolute; top: 0; bottom: 0; left: 80%; width: 2px; background: #333; opacity: .5; }
+.pass-mark { position: absolute; top: 0; bottom: 0; left: 90%; width: 2px; background: #333; opacity: .5; }
 .new-clues { text-align: left; background: #fff6e5; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: .95rem; }
 .new-clues p { margin: 4px 0; }
 .old-guess { background: #888; color: #fff; border-radius: 12px; padding: 2px 7px; font-size: 12px; font-weight: 700; white-space: nowrap; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }

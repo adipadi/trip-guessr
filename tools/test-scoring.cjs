@@ -32,10 +32,12 @@ t("compass points the right way", () => {
 });
 t("right city, 9 days off = pass", () => assert.ok(S.score({ ...cities.Amsterdam, date: "2027-05-05" }, ams).pass));
 t("neighbour city, right weekend = pass", () => assert.ok(S.score({ ...cities.Utrecht, date: "2027-04-24" }, ams).pass));
-t("Brussels, right weekend = pass", () => assert.ok(S.score({ ...cities.Brussels, date: "2027-04-24" }, ams).pass));
-t("Brussels, 1 week off = fail (just under 8000)", () => assert.ok(!S.score({ ...cities.Brussels, date: "2027-04-16" }, ams).pass));
+t("Brussels, right weekend = fail (8368 < 9000)", () => assert.ok(!S.score({ ...cities.Brussels, date: "2027-04-24" }, ams).pass));
+t("Rotterdam, right weekend = pass", () => assert.ok(S.score({ lat: 51.92, lng: 4.48, date: "2027-04-24" }, ams).pass));
+t("Brussels, 1 week off = fail", () => assert.ok(!S.score({ ...cities.Brussels, date: "2027-04-16" }, ams).pass));
 t("Paris, right date = fail (close, not enough)", () => assert.ok(!S.score({ ...cities.Paris, date: "2027-04-24" }, ams).pass));
-t("right city, 2 weeks off = pass", () => assert.ok(S.score({ ...cities.Amsterdam, date: "2027-05-10" }, ams).pass));
+t("right city, 12 days off = pass", () => assert.ok(S.score({ ...cities.Amsterdam, date: "2027-05-08" }, ams).pass));
+t("right city, 2 weeks off = fail (8998, just under)", () => assert.ok(!S.score({ ...cities.Amsterdam, date: "2027-05-10" }, ams).pass));
 t("right city, 1 month off = fail", () => assert.ok(!S.score({ ...cities.Amsterdam, date: "2027-05-26" }, ams).pass));
 t("right city, 6 weeks off = fail", () => assert.ok(!S.score({ ...cities.Amsterdam, date: "2027-06-07" }, ams).pass));
 t("Lisbon, summer = fail", () => assert.ok(!S.score({ ...cities.Lisbon, date: "2027-07-10" }, ams).pass));

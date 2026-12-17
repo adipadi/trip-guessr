@@ -149,7 +149,7 @@
     function miss(r, guess, g) {
       const clues = cluesFor(r, guess, answer, attempt);
       $("result-title").textContent = r.total >= 6000 ? "Soooo close! 😱" : r.total >= 4000 ? "Getting there… 🤔" : "Not quite! 🙈";
-      $("new-clues").innerHTML = `<p><b>Get 8 000 to unlock the answer.</b></p>` + clues.map((c) => `<p>${c}</p>`).join("");
+      $("new-clues").innerHTML = `<p><b>Get 9 000 to unlock the answer.</b></p>` + clues.map((c) => `<p>${c}</p>`).join("");
       $("new-clues").hidden = false;
       $("result-btn").textContent = "Try again";
 

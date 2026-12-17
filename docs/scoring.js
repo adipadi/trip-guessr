@@ -1,7 +1,7 @@
 // Scoring rules. Shared by the page (window.Scoring) and the tests (require).
 (function (root) {
   const S = {
-    PASS_SCORE: 8000,      // below this, the answer stays hidden
+    PASS_SCORE: 9000,      // below this, the answer stays hidden
     MAX_PART: 5000,        // max points for location and for date
     DIST_PERFECT_KM: 15,   // inside this radius = full location points
     DIST_SCALE_KM: 400,    // bigger = kinder location scoring

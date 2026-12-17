@@ -25,7 +25,7 @@ Login title and hint: `docs/settings.json` (public, so no names or secrets there
 ## Scoring (docs/scoring.js)
 - Location: 5000 × e^(−(km−15)/400). Inside 15 km = 5000.
 - Date: 5000 × e^(−(days off/38)^1.5). Inside the trip window = 5000. 9 days off = 4456.
-- Below 9000 points the answer stays hidden. She gets hot/cold clues (try 1), then exact km + compass and days early/late (try 2+), and can try again without limit.
+- Below 9000 points the answer stays hidden. Location clue is only warm/lukewarm/cold (<300 km / <900 km / further). Date clue: close/far + earlier/later (try 1), then exact days early/late (try 2+), and can try again without limit.
 - Unit tests: `node tools/test-scoring.cjs`
 
 ## Test locally

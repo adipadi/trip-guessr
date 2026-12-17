@@ -6,7 +6,6 @@
   const DAYS_IN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; // 2027 is not a leap year
   const fmtDate = (iso) => `${+iso.slice(8, 10)}. ${MONTHS[+iso.slice(5, 7) - 1]}`;
   const num = (n) => n.toLocaleString("nb-NO");
-  const DIR = { N: "nord", NE: "nordøst", E: "øst", SE: "sørøst", S: "sør", SW: "sørvest", W: "vest", NW: "nordvest" };
   const fmtRange = (a, b) => `${fmtDate(a)} – ${fmtDate(b)} 2027`;
 
   // ---- Settings (public, not secret) ----
@@ -62,10 +61,9 @@
   function cluesFor(r, guess, answer, attempt) {
     const out = [];
     // Location
-    const km = Math.round(r.km);
-    if (r.loc >= 4500) out.push("📍 Sted: kjempenære! 🔥");
-    else if (attempt === 1) out.push(`📍 Sted: ${km < 300 ? "varmt 🌡️" : km < 900 ? "lunkent 😐" : "kaldt 🥶"}`);
-    else out.push(`📍 Sted: ${num(km)} km unna – gå mot ${DIR[S.compass(guess, answer)]} 🧭`);
+    // Only warm / lukewarm / cold – no km or direction, she must work out the rest
+    const km = r.km;
+    out.push(`📍 Sted: ${km < 300 ? "varmt 🌡️" : km < 900 ? "lunkent 😐" : "kaldt 🥶"}`);
     // Date
     const d = r.days, early = d < 0, ad = Math.abs(d);
     if (d === 0) out.push("📅 Dato: helt riktig! 🎯");

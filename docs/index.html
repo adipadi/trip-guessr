@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="no">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,31 +14,31 @@
     <form id="login-form" class="card">
       <h1 id="title">🔒</h1>
       <p id="hint" class="muted" hidden></p>
-      <input id="password" type="password" placeholder="Password" autocomplete="current-password" required autofocus>
+      <input id="password" type="password" placeholder="Passord" autocomplete="current-password" required autofocus>
       <button type="submit" id="login-btn">Slepp mæ inn</button>
-      <p id="login-error" class="error" hidden>Wrong password – try again 💔</p>
+      <p id="login-error" class="error" hidden>Feil passord – prøv igjen 💔</p>
     </form>
   </section>
 
   <!-- GAME -->
   <section id="game" class="screen" hidden>
     <div class="photo-pane">
-      <img id="photo" alt="Mystery location">
+      <img id="photo" alt="Hemmelig sted">
       <small id="credit" class="credit"></small>
     </div>
     <div class="guess-pane">
       <div id="map"></div>
       <div class="controls card">
-        <p class="muted" id="instructions">Click the map where you think we are going, then pick the day we leave.</p>
+        <p class="muted" id="instructions">Klikk på kartet der du tror vi skal, og velg dagen vi reiser.</p>
         <div class="date-row">
-          <select id="day" aria-label="Day"></select>
-          <select id="month" aria-label="Month"></select>
+          <select id="day" aria-label="Dag"></select>
+          <select id="month" aria-label="Måned"></select>
           <span class="year">2027</span>
         </div>
-        <button id="guess-btn" disabled>Guess!</button>
+        <button id="guess-btn" disabled>Gjett!</button>
         <div id="clue-box" class="clue-box" hidden>
           <ul id="clues" class="clues"></ul>
-          <details id="older" hidden><summary>Earlier tries (<span id="older-n">0</span>)</summary><ul id="older-clues" class="clues"></ul></details>
+          <details id="older" hidden><summary>Tidligere forsøk (<span id="older-n">0</span>)</summary><ul id="older-clues" class="clues"></ul></details>
         </div>
       </div>
     </div>
@@ -58,10 +58,10 @@
     <div class="card result-card">
       <h2 id="result-title"></h2>
       <div class="score-total"><span id="total">0</span> / 10 000</div>
-      <div class="bar"><div id="bar-fill"></div><div class="pass-mark" title="9 000 to unlock"></div></div>
+      <div class="bar"><div id="bar-fill"></div><div class="pass-mark" title="9 000 for å se svaret"></div></div>
       <table>
-        <tr><td>📍 Location</td><td id="dist-text"></td><td id="dist-score" class="num"></td></tr>
-        <tr><td>📅 Date</td><td id="date-text"></td><td id="date-score" class="num"></td></tr>
+        <tr><td>📍 Sted</td><td id="dist-text"></td><td id="dist-score" class="num"></td></tr>
+        <tr><td>📅 Dato</td><td id="date-text"></td><td id="date-score" class="num"></td></tr>
       </table>
       <div id="new-clues" class="new-clues" hidden></div>
       <button id="result-btn"></button>

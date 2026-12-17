@@ -2,9 +2,11 @@
   const $ = (id) => document.getElementById(id);
   const S = window.Scoring;
   const b64ToBytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const MONTHS = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
   const DAYS_IN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; // 2027 is not a leap year
-  const fmtDate = (iso) => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]}`;
+  const fmtDate = (iso) => `${+iso.slice(8, 10)}. ${MONTHS[+iso.slice(5, 7) - 1]}`;
+  const num = (n) => n.toLocaleString("nb-NO");
+  const DIR = { N: "nord", NE: "nordøst", E: "øst", SE: "sørøst", S: "sør", SW: "sørvest", W: "vest", NW: "nordvest" };
   const fmtRange = (a, b) => `${fmtDate(a)} – ${fmtDate(b)} 2027`;
 
   // ---- Settings (public, not secret) ----
@@ -28,7 +30,7 @@
 
   $("login-form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    $("login-btn").disabled = true; $("login-btn").textContent = "Checking…"; $("login-error").hidden = true;
+    $("login-btn").disabled = true; $("login-btn").textContent = "Sjekker…"; $("login-error").hidden = true;
     try {
       startGame(await decrypt($("password").value));
     } catch (err) {
@@ -41,10 +43,10 @@
   // ---- Date picker: day + month, year fixed ----
   function setupDatePicker(onChange) {
     const day = $("day"), month = $("month");
-    month.innerHTML = '<option value="">Month</option>' + MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("");
+    month.innerHTML = '<option value="">Måned</option>' + MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("");
     const fillDays = () => {
       const keep = day.value, max = month.value ? DAYS_IN[month.value - 1] : 31;
-      day.innerHTML = '<option value="">Day</option>' + Array.from({ length: max }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
+      day.innerHTML = '<option value="">Dag</option>' + Array.from({ length: max }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
       if (keep && +keep <= max) day.value = keep;
     };
     fillDays();
@@ -61,14 +63,14 @@
     const out = [];
     // Location
     const km = Math.round(r.km);
-    if (r.loc >= 4500) out.push("📍 Location: super close! 🔥");
-    else if (attempt === 1) out.push(`📍 Location: ${km < 300 ? "warm 🌡️" : km < 900 ? "lukewarm 😐" : "cold 🥶"}`);
-    else out.push(`📍 Location: ${km.toLocaleString()} km off – go ${S.compass(guess, answer)} 🧭`);
+    if (r.loc >= 4500) out.push("📍 Sted: kjempenære! 🔥");
+    else if (attempt === 1) out.push(`📍 Sted: ${km < 300 ? "varmt 🌡️" : km < 900 ? "lunkent 😐" : "kaldt 🥶"}`);
+    else out.push(`📍 Sted: ${num(km)} km unna – gå mot ${DIR[S.compass(guess, answer)]} 🧭`);
     // Date
     const d = r.days, early = d < 0, ad = Math.abs(d);
-    if (d === 0) out.push("📅 Date: spot on! 🎯");
-    else if (attempt === 1) out.push(`📅 Date: ${ad <= 14 ? "close" : ad <= 45 ? "a bit off" : "far off"} – try ${early ? "later" : "earlier"} ${early ? "⏩" : "⏪"}`);
-    else out.push(`📅 Date: ${ad} day${ad === 1 ? "" : "s"} too ${early ? "early ⏩" : "late ⏪"}`);
+    if (d === 0) out.push("📅 Dato: helt riktig! 🎯");
+    else if (attempt === 1) out.push(`📅 Dato: ${ad <= 14 ? "nære" : ad <= 45 ? "litt unna" : "langt unna"} – prøv ${early ? "senere" : "tidligere"} ${early ? "⏩" : "⏪"}`);
+    else out.push(`📅 Dato: ${ad} ${ad === 1 ? "dag" : "dager"} for ${early ? "tidlig ⏩" : "sent ⏪"}`);
     return out;
   }
 
@@ -113,18 +115,18 @@
     });
 
     function showResult(r, guess) {
-      $("dist-text").textContent = r.pass ? (r.km < 1 ? "spot on!" : `${Math.round(r.km).toLocaleString()} km away`) : "?";
+      $("dist-text").textContent = r.pass ? (r.km < 1 ? "helt riktig!" : `${num(Math.round(r.km))} km unna`) : "?";
       $("date-text").textContent = r.pass
-        ? (r.days === 0 ? `spot on! (${fmtRange(answer.startDate, answer.endDate)})` : `${Math.abs(r.days)} day${Math.abs(r.days) === 1 ? "" : "s"} off (${fmtRange(answer.startDate, answer.endDate)})`)
+        ? (r.days === 0 ? `helt riktig! (${fmtRange(answer.startDate, answer.endDate)})` : `${Math.abs(r.days)} ${Math.abs(r.days) === 1 ? "dag" : "dager"} unna (${fmtRange(answer.startDate, answer.endDate)})`)
         : fmtDate(guess.date);
-      $("dist-score").textContent = r.loc.toLocaleString();
-      $("date-score").textContent = r.date.toLocaleString();
+      $("dist-score").textContent = num(r.loc);
+      $("date-score").textContent = num(r.date);
       $("result").hidden = false;
       $("bar-fill").style.transition = "none"; $("bar-fill").style.width = "0";
       const t0 = performance.now();
       const tick = (t) => {
         const p = Math.min(1, (t - t0) / 1200);
-        $("total").textContent = Math.round(r.total * p).toLocaleString();
+        $("total").textContent = num(Math.round(r.total * p));
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
@@ -141,20 +143,20 @@
       map.fitBounds(L.latLngBounds([g, [answer.lat, answer.lng]]).pad(0.3), { maxZoom: 11 });
       $("result-title").textContent = answer.revealMessage || answer.placeName;
       $("new-clues").hidden = true;
-      $("result-btn").textContent = "See the map";
-      $("instructions").textContent = `${answer.placeName} · ${r.total.toLocaleString()} points · ${attempt} ${attempt === 1 ? "try" : "tries"} 🎉`;
+      $("result-btn").textContent = "Se kartet";
+      $("instructions").textContent = `${answer.placeName} · ${num(r.total)} poeng · ${attempt} forsøk 🎉`;
       $("clue-box").hidden = true;
     }
 
     function miss(r, guess, g) {
       const clues = cluesFor(r, guess, answer, attempt);
-      $("result-title").textContent = r.total >= 6000 ? "Soooo close! 😱" : r.total >= 4000 ? "Getting there… 🤔" : "Not quite! 🙈";
-      $("new-clues").innerHTML = `<p><b>Get 9 000 to unlock the answer.</b></p>` + clues.map((c) => `<p>${c}</p>`).join("");
+      $("result-title").textContent = r.total >= 6000 ? "Såååå nære! 😱" : r.total >= 4000 ? "Nå nærmer du deg… 🤔" : "Ikke helt! 🙈";
+      $("new-clues").innerHTML = `<p><b>Du må ha 9 000 poeng for å se svaret.</b></p>` + clues.map((c) => `<p>${c}</p>`).join("");
       $("new-clues").hidden = false;
-      $("result-btn").textContent = "Try again";
+      $("result-btn").textContent = "Prøv igjen";
 
       // Keep the old guess on the map as a grey numbered pin
-      const pin = L.divIcon({ className: "", html: `<div class="old-guess">${attempt}: ${r.total.toLocaleString()}</div>`, iconSize: null, iconAnchor: [20, 12] });
+      const pin = L.divIcon({ className: "", html: `<div class="old-guess">${attempt}: ${num(r.total)}</div>`, iconSize: null, iconAnchor: [20, 12] });
       L.marker(g, { icon: pin, interactive: false }).addTo(map);
       guessMarker.remove(); guessMarker = null;
 
@@ -164,9 +166,9 @@
         $("older-clues").insertAdjacentHTML("afterbegin", $("clues").innerHTML);
         $("older-n").textContent = attempt - 1; $("older").hidden = false;
       }
-      $("clues").innerHTML = `<li class="try">Try ${attempt} · ${fmtDate(guess.date)} · ${r.total.toLocaleString()} pts</li>` + clues.map((c) => `<li>${c}</li>`).join("");
+      $("clues").innerHTML = `<li class="try">Forsøk ${attempt} · ${fmtDate(guess.date)} · ${num(r.total)} poeng</li>` + clues.map((c) => `<li>${c}</li>`).join("");
       $("clue-box").hidden = false;
-      $("instructions").textContent = `Try ${attempt + 1} – best so far ${best.toLocaleString()}. Click the map again.`;
+      $("instructions").textContent = `Forsøk ${attempt + 1} – beste så langt ${num(best)}. Klikk på kartet igjen.`;
       ready();
     }
 
